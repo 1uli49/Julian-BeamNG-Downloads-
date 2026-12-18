@@ -1,0 +1,41 @@
+JULIAN BEAMNG DOWNLOADS – EINRICHTUNG
+
+Die Seite wird auf Netlify gehostet. Supabase speichert die Dateien dauerhaft.
+Beide Gratis-Tarife haben Nutzungsgrenzen; bitte die aktuellen Limits prüfen.
+
+1) SUPABASE
+- Öffne https://supabase.com/ und erstelle ein Projekt.
+- Öffne SQL Editor -> New query.
+- Kopiere supabase_setup.sql komplett hinein und drücke RUN.
+- Öffne Project Settings -> API. Kopiere Project URL und anon/public key.
+
+2) CONFIG EINTRAGEN
+- Öffne public/config.js.
+- Ersetze DEIN-PROJEKT durch deine Project URL.
+- Ersetze DEIN_SUPABASE_ANON_PUBLIC_KEY durch den anon/public key.
+- Niemals den service_role key in diese Datei eintragen!
+
+3) NETLIFY DEPLOY
+- Lade den gesamten entpackten Projektordner in ein GitHub-Repository.
+- In Netlify: Add new project -> Import an existing project -> GitHub.
+- Repository auswählen. netlify.toml setzt Publish directory auf public und Functions auf netlify/functions.
+- Deploy starten.
+
+4) NETLIFY ENVIRONMENT VARIABLES
+In Netlify -> Site configuration/Project configuration -> Environment variables eintragen:
+SUPABASE_URL = deine Supabase Project URL
+SUPABASE_SERVICE_ROLE_KEY = geheimer service_role key aus Supabase API-Einstellungen
+ADMIN_PASSWORD = dein eigenes langes Admin-Passwort
+Danach neu deployen. Den service_role key geheim halten.
+
+5) TEST
+- Netlify-Webseite öffnen, eine harmlose ZIP-Datei hochladen.
+- Seite in privatem Browser öffnen und Download testen.
+- Admin-Bereich öffnen, Passwort eingeben und Löschfunktion testen.
+
+WICHTIG
+- Link nicht in Suchmaschinen gelistet, aber jeder mit dem Link kann hochladen und herunterladen.
+- Uploads sind öffentlich sichtbar. Keine privaten Dateien hochladen.
+- Maximal 100 MB pro Datei.
+- Offene Uploads ohne Anmeldung können missbraucht werden. Link nur mit deiner Community teilen.
+- Das Admin-Passwort wird serverseitig geprüft. Service-Role-Key niemals veröffentlichen.
